@@ -1,0 +1,51 @@
+# one-time: builds the 3.1 sources from v3.0 plus the line edits in .github/import
+name: import
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the project together
+        run: |
+          git clone -q https://github.com/Defineci/PilGostergesi.git ../v30
+          git -C ../v30 checkout -q 24ed3d4
+          python3 .github/import/apply.py ../v30
+          rm -r .github/import
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Pil Göstergesi 3.1" -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01M3dfXqv7argfDp3nBJWRg9"
+          git push -q
+
+  pictures:
+    needs: sources
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Draw every window
+        timeout-minutes: 5
+        shell: cmd
+        run: tests\screens.bat
+      - name: Commit the README pictures
+        shell: bash
+        run: |
+          for lang in tr en; do
+            for n in dashboard history panel; do cp build/screens/$lang-dark-$n.png docs/$n-$lang.png; done
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -q -m "Screenshots of 3.1 taken on Windows" -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01M3dfXqv7argfDp3nBJWRg9"
+          git push -q
