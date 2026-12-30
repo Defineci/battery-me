@@ -1,10 +1,10 @@
-// Pil Göstergesi - dashboard settings page: grouped cards, every option visible at once.
+// Battery Me - dashboard settings page: grouped cards, every option visible at once.
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class SettingsPage : Page
     {

@@ -1,4 +1,4 @@
-// Pil Göstergesi - colours, fonts and the drawing helpers shared by every window.
+// Battery Me - colours, fonts and the drawing helpers shared by every window.
 // Deep slate surfaces (white in the light theme) with colour taken from the charge itself:
 // green is fine, amber is getting low, red needs charging.
 using System;
@@ -9,7 +9,7 @@ using System.Drawing.Text;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class Palette
     {

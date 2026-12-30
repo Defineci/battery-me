@@ -1,10 +1,10 @@
-// Pil Göstergesi - the small panel next to the tray (left click on the icon).
+// Battery Me - the small panel next to the tray (left click on the icon).
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class Flyout : Form
     {

@@ -1,4 +1,4 @@
-// Pil Göstergesi - base class of every custom-drawn surface: painting, hover and click areas,
+// Battery Me - base class of every custom-drawn surface: painting, hover and click areas,
 // scrolling, the grow-in animation and the small widgets (buttons, switches, choices, steppers).
 // A page draws itself from top to bottom in Render and registers what can be clicked as it goes.
 using System;
@@ -8,7 +8,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal enum Look { Primary, Normal, Quiet, Danger }
 

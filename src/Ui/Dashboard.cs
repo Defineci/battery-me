@@ -1,9 +1,9 @@
-// Pil Göstergesi - the main window: navigation on the left, one page on the right.
+// Battery Me - the main window: navigation on the left, one page on the right.
 using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     // What the windows need from the application.
     internal interface IAppHost

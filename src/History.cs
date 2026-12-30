@@ -1,4 +1,4 @@
-// Pil Göstergesi - battery history. One small CSV per device in %APPDATA%\PilGostergesi\gecmis\:
+// Battery Me - battery history. One small CSV per device in %APPDATA%\BatteryMe\gecmis\:
 //   <unix seconds>,<level>,<charging 0/1>
 // A line is written when the level or the charging flag changes, or as a heartbeat every 20
 // minutes while nothing changes, so flat stretches still count as time spent.
@@ -8,7 +8,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class History
     {

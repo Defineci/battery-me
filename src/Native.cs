@@ -1,9 +1,9 @@
-// Pil Göstergesi - Win32 calls (user32, dwmapi, hid, setupapi, kernel32, xinput).
+// Battery Me - Win32 calls (user32, dwmapi, hid, setupapi, kernel32, xinput).
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class Native
     {

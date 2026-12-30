@@ -1,4 +1,4 @@
-// Pil Göstergesi - settings in %APPDATA%\PilGostergesi\ayar.txt (plain key=value lines).
+// Battery Me - settings in %APPDATA%\BatteryMe\ayar.txt (plain key=value lines).
 // Keys written by 2.x are still read, so an upgrade keeps hidden devices and query switches.
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.IO;
 using System.Text;
 using Microsoft.Win32;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     // A device the user taught the app with the set-up wizard: one byte of one input report.
     internal class CustomDef
@@ -194,7 +194,7 @@ namespace PilGostergesi
     internal static class Startup
     {
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string ValueName = "PilGostergesi";
+        private const string ValueName = "BatteryMe";
 
         public static bool IsEnabled()
         {

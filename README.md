@@ -1,4 +1,4 @@
-# Pil Göstergesi
+# Battery Me
 
 **English** · [Türkçe](README.tr.md)
 
@@ -6,7 +6,7 @@ A small Windows tray app that shows the battery of wireless headsets, mice, keyb
 One native executable of plain C# / WinForms: no Electron, no installer, no runtime to add. The only thing
 it fetches from the internet is this page's latest release, to offer updates.
 
-**[Download PilGostergesi.exe](https://github.com/Defineci/battery-me/releases/latest)**
+**[Download BatteryMe.exe](https://github.com/Defineci/battery-me/releases/latest)**
 
 ![Dashboard](docs/dashboard-en.png)
 
@@ -48,8 +48,8 @@ The wizard only listens, so it cannot support a device that answers only when it
 
 ## Install
 
-1. Download `PilGostergesi.exe` from [Releases](https://github.com/Defineci/battery-me/releases/latest).
-2. If an older Pil Göstergesi is running, quit it from the tray.
+1. Download `BatteryMe.exe` from [Releases](https://github.com/Defineci/battery-me/releases/latest).
+2. If the old Pil Göstergesi is running, quit it from the tray.
 3. Put the exe in a folder where it can stay and run it. Then switch on "Start with Windows" in the settings.
 
 The exe is not code-signed, so Windows SmartScreen may warn the first time: **More info → Run anyway**.
@@ -61,7 +61,7 @@ compiler that is part of Windows.
 
 ## What it writes and sends
 
-- Files in `%APPDATA%\PilGostergesi\`: settings, history (last 8 days), known devices, a reading log.
+- Files in `%APPDATA%\BatteryMe\`: settings, history (last 8 days), known devices, a reading log.
 - To read a battery it sends short query reports to the X9, Delux, Logitech and Razer devices. Each family
   can be switched off in the settings.
 - Bluetooth levels come from a PowerShell query of Windows' device properties.

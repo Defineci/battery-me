@@ -2,7 +2,7 @@
 
 ## Battery Hub — https://github.com/battery-hub/battery-hub (MIT)
 
-Pil Göstergesi 3 was written with Battery Hub as its model. The time-left estimate, the handling of a
+Battery Me 3 was written with Battery Hub as its model. The time-left estimate, the handling of a
 few device quirks (Delux mice on the charger, the MCHOSE status byte) and parts of the protocol
 knowledge for PlayStation, Logitech, Razer and Xbox devices are adapted from it. No JavaScript source
 file is included; the code here is a C# rewrite. Its licence:

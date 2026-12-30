@@ -13,7 +13,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class RazerProto
     {

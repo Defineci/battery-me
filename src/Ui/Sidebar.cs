@@ -1,9 +1,9 @@
-// Pil Göstergesi - the navigation column of the main window.
+// Battery Me - the navigation column of the main window.
 using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class Sidebar : Page
     {

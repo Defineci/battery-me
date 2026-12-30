@@ -3,14 +3,14 @@
 //  - command: feature report 0C 01 20 00 <sequence> 00 ...   (HidD_SetFeature)
 //  - after ~30 ms read the answer with HidD_GetFeature; byte [6] != 0 means the data is ready
 //  - valid answer: [2]=0x20, [3]=0, [8..11]="M802"; battery = [18]; state = [19] (0 normal, 1 charging, 2 full)
-// This is the code of PilGostergesi 2.5, which works on the owner's mouse.
+// This is the code of BatteryMe 2.5, which works on the owner's mouse.
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class DeluxDriver : IDriver
     {

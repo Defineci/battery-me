@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class Hidpp
     {

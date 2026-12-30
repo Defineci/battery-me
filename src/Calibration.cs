@@ -1,9 +1,9 @@
-// Pil Göstergesi - finds the byte that looks like a battery level in the input reports recorded by
+// Battery Me - finds the byte that looks like a battery level in the input reports recorded by
 // the set-up wizard. Pure function.
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class CalFrame
     {

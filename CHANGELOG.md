@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2 (2026-12)
+
+- The app is now called Battery Me (it was Pil Göstergesi) and the file is BatteryMe.exe.
+- Settings, history and "Start with Windows" carry over. Version 3.1 can update itself to it.
+
 ## 3.1 (2026-12)
 
 - Fixed "100 %, 10 days left": time the computer was off, and time a battery sat at 100 %, no longer count

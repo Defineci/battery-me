@@ -1,8 +1,8 @@
-// Pil Göstergesi - texts. One method per language; the tests check that every language has every key.
+// Battery Me - texts. One method per language; the tests check that every language has every key.
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static partial class Loc
     {
@@ -17,8 +17,8 @@ namespace PilGostergesi
         private static Dictionary<string, string> English()
         {
             Dictionary<string, string> d = new Dictionary<string, string>();
-            d["app_name"] = "Pil Göstergesi";
-            d["already_running"] = "Pil Göstergesi is already running (see the tray). If it is an older version, quit it there first.";
+            d["app_name"] = "Battery Me";
+            d["already_running"] = "Battery Me is already running (see the tray). If it is an older version, quit it there first.";
             d["devices"] = "Devices";
             d["settings"] = "Settings";
             d["add_device"] = "Add device";
@@ -164,8 +164,8 @@ namespace PilGostergesi
         private static Dictionary<string, string> Turkish()
         {
             Dictionary<string, string> d = new Dictionary<string, string>();
-            d["app_name"] = "Pil Göstergesi";
-            d["already_running"] = "Pil Göstergesi zaten çalışıyor (saatin yanındaki simgelere bak). Eski sürümse önce oradan Çıkış de.";
+            d["app_name"] = "Battery Me";
+            d["already_running"] = "Battery Me zaten çalışıyor (saatin yanındaki simgelere bak). Eski sürümse önce oradan Çıkış de.";
             d["devices"] = "Cihazlar";
             d["settings"] = "Ayarlar";
             d["add_device"] = "Cihaz ekle";

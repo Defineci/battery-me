@@ -1,8 +1,8 @@
-// Pil Göstergesi - drain rate and time-left maths. Pure functions, no UI and no I/O.
+// Battery Me - drain rate and time-left maths. Pure functions, no UI and no I/O.
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class Estimator
     {

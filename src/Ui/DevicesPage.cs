@@ -1,4 +1,4 @@
-// Pil Göstergesi - dashboard main page: a banner for the device to charge next, then one card per
+// Battery Me - dashboard main page: a banner for the device to charge next, then one card per
 // device (connected, not connected, hidden).
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class DevicesPage : Page
     {

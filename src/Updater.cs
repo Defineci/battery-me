@@ -1,4 +1,4 @@
-// Pil Göstergesi - new versions. The app asks GitHub which release is the newest and can put that
+// Battery Me - new versions. The app asks GitHub which release is the newest and can put that
 // version in its own place: there is no installer, the one .exe file is swapped for the new one.
 using System;
 using System.Globalization;
@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal enum UpdatePhase { Idle, Checking, UpToDate, Available, Downloading, Failed }
 
@@ -16,7 +16,7 @@ namespace PilGostergesi
     {
         public string Tag;       // "v3.1.0"
         public string Version;   // "3.1.0"
-        public string Sha256;    // of PilGostergesi.exe, lower case
+        public string Sha256;    // of BatteryMe.exe, lower case
     }
 
     // What the windows show about updates.
@@ -38,7 +38,7 @@ namespace PilGostergesi
     {
         public const string ProjectUrl = "https://github.com/Defineci/battery-me";
         public const string DownloadPage = ProjectUrl + "/releases/latest";
-        private const string ExeName = "PilGostergesi.exe";
+        public const string ExeName = "BatteryMe.exe";
         private const int MaxBytes = 20 * 1024 * 1024;
 
         // "https://github.com/.../releases/tag/v3.1.0" -> "v3.1.0"
@@ -103,7 +103,7 @@ namespace PilGostergesi
         {
             ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;   // TLS 1.2; GitHub refuses older
             HttpWebRequest r = (HttpWebRequest)WebRequest.Create(url);
-            r.UserAgent = "PilGostergesi/" + TrayApp.Version;
+            r.UserAgent = "BatteryMe/" + TrayApp.Version;
             r.Timeout = 20000;
             r.ReadWriteTimeout = 30000;
             return r;

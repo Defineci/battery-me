@@ -1,8 +1,8 @@
-// Pil Göstergesi - device model shared by every driver and the UI.
+// Battery Me - device model shared by every driver and the UI.
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class Kinds
     {

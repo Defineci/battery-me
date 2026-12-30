@@ -1,4 +1,4 @@
-// Pil Göstergesi - tray application: scan loop, tray icon and menu, notifications, windows.
+// Battery Me - tray application: scan loop, tray icon and menu, notifications, windows.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,16 +8,16 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Pil Göstergesi")]
-[assembly: AssemblyProduct("Pil Göstergesi")]
-[assembly: AssemblyVersion("3.1.0.0")]
-[assembly: AssemblyFileVersion("3.1.0.0")]
+[assembly: AssemblyTitle("Battery Me")]
+[assembly: AssemblyProduct("Battery Me")]
+[assembly: AssemblyVersion("3.2.0.0")]
+[assembly: AssemblyFileVersion("3.2.0.0")]
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class TrayApp : ApplicationContext, IAppHost
     {
-        public const string Version = "3.1";
+        public const string Version = "3.2";
         private const int BluetoothEverySeconds = 240;
 
         private readonly AppModel model;
@@ -83,6 +83,8 @@ namespace PilGostergesi
             timer.Start();
 
             Updater.CleanUp(Application.ExecutablePath);   // what an update left behind
+            OldName.CleanUp(Application.ExecutablePath);
+            OldName.TakeOverStartup(Application.ExecutablePath);
             Startup.Repair(Application.ExecutablePath);
             Scan(true);
         }
@@ -457,7 +459,7 @@ namespace PilGostergesi
                 try
                 {
                     System.Text.StringBuilder sb = new System.Text.StringBuilder();
-                    sb.AppendLine("Pil Göstergesi " + Version);
+                    sb.AppendLine("Battery Me " + Version);
                     sb.AppendLine("--- HID ---");
                     foreach (HidCol c in HidEnum.Enumerate()) sb.AppendLine(c.Describe());
                     sb.Append(BluetoothDriver.Diagnose());
@@ -499,11 +501,22 @@ namespace PilGostergesi
         private static void Main()
         {
             bool created;
+            // still the old name, so that 3.1 and this version never run side by side
             instance = new Mutex(true, @"Local\PilGostergesi_SingleInstance", out created);
             if (!created)
             {
                 // most likely the old version is still in the tray
                 MessageBox.Show(Loc.T("already_running"), Loc.T("app_name"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            OldName.MoveData(AppPaths.Dir);   // before anything is written to the new folder
+            string renamed = OldName.RenameExe(Application.ExecutablePath);
+            if (renamed != null)
+            {
+                OldName.TakeOverStartup(renamed);
+                ReleaseSingleInstance();
+                try { System.Diagnostics.Process.Start(renamed); }
+                catch (Exception ex) { Journal.Write("APP  ", "could not restart: " + ex.Message); }
                 return;
             }
             try { Native.SetProcessDPIAware(); } catch { }

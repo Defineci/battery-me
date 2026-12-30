@@ -1,9 +1,9 @@
-// Pil Göstergesi - the tray menu in the same colours as the windows.
+// Battery Me - the tray menu in the same colours as the windows.
 using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class MenuStyle : ToolStripProfessionalRenderer
     {

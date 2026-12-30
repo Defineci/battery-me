@@ -1,10 +1,10 @@
-// Pil Göstergesi - the app's own line icons, drawn on a 24 x 24 grid so they stay sharp at any
+// Battery Me - the app's own line icons, drawn on a 24 x 24 grid so they stay sharp at any
 // size and do not depend on an icon font being installed.
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class Icons
     {

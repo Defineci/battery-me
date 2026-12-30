@@ -1,4 +1,4 @@
-# Pil Göstergesi
+# Battery Me
 
 [English](README.md) · **Türkçe**
 
@@ -6,7 +6,7 @@ Kablosuz kulaklık, mouse, klavye ve oyun kollarının pilini saatin yanında g�
 uygulaması. Düz C# / WinForms ile tek bir exe: Electron yok, kurulum yok, ek bir şey gerekmiyor.
 İnternetten aldığı tek şey, güncelleme önermek için bu sayfadaki son sürüm.
 
-**[PilGostergesi.exe dosyasını indir](https://github.com/Defineci/battery-me/releases/latest)**
+**[BatteryMe.exe dosyasını indir](https://github.com/Defineci/battery-me/releases/latest)**
 
 ![Pano](docs/dashboard-tr.png)
 
@@ -48,7 +48,7 @@ Sihirbaz sadece dinler, bu yüzden yalnızca sorulunca cevap veren cihazları ek
 
 ## Kurulum
 
-1. [Releases](https://github.com/Defineci/battery-me/releases/latest) sayfasından `PilGostergesi.exe`
+1. [Releases](https://github.com/Defineci/battery-me/releases/latest) sayfasından `BatteryMe.exe`
    dosyasını indir.
 2. Eski Pil Göstergesi çalışıyorsa saatin yanındaki simgesinden Çıkış de.
 3. Exe'yi kalıcı bir klasöre koy ve çalıştır. Sonra ayarlardan "Windows ile başlat"ı aç.
@@ -63,7 +63,7 @@ derleyicisini kullanır.
 
 ## Neyi kaydeder, neyi gönderir
 
-- `%APPDATA%\PilGostergesi\` içinde dosyalar: ayarlar, geçmiş (son 8 gün), tanınan cihazlar, okuma kaydı.
+- `%APPDATA%\BatteryMe\` içinde dosyalar: ayarlar, geçmiş (son 8 gün), tanınan cihazlar, okuma kaydı.
 - Pili okumak için X9, Delux, Logitech ve Razer cihazlarına kısa sorgu paketleri gönderir. Her aile
   ayarlardan kapatılabilir.
 - Bluetooth seviyeleri, Windows cihaz özelliklerini okuyan bir PowerShell sorgusundan gelir.

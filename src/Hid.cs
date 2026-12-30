@@ -1,11 +1,11 @@
-// Pil Göstergesi - HID plumbing: enumeration of collections and a channel with its own reader thread.
+// Battery Me - HID plumbing: enumeration of collections and a channel with its own reader thread.
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class HidCol
     {

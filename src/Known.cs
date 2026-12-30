@@ -1,13 +1,13 @@
-// Pil Göstergesi - remembers devices that were seen before, so a device that is switched off or
+// Battery Me - remembers devices that were seen before, so a device that is switched off or
 // unplugged stays on the dashboard as "not connected" with its last level and its history.
-// File: %APPDATA%\PilGostergesi\cihazlar.txt   id <TAB> kind <TAB> name <TAB> last level <TAB> charging <TAB> last seen (unix)
+// File: %APPDATA%\BatteryMe\cihazlar.txt   id <TAB> kind <TAB> name <TAB> last level <TAB> charging <TAB> last seen (unix)
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class KnownDevices
     {

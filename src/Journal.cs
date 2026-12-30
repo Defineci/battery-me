@@ -1,14 +1,14 @@
-// Pil Göstergesi - reading log for troubleshooting: %APPDATA%\PilGostergesi\okuma-kaydi.txt
+// Battery Me - reading log for troubleshooting: %APPDATA%\BatteryMe\okuma-kaydi.txt
 using System;
 using System.IO;
 using System.Text;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class AppPaths
     {
         // overridden by the tests
-        public static string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PilGostergesi");
+        public static string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BatteryMe");
 
         public static string File(string name)
         {

@@ -1,14 +1,14 @@
 // MCHOSE X9 headset on its USB dongle (3837:6045, interface FF90): the query "55 65 01" is answered
 // with "55 65 <battery %> <status>". The answer 0 means the headset is asleep or off.
 // Status as MCHOSE's own web software reads it (via Battery Hub): 2 on battery, 3 charging, 4 full, 26 asleep.
-// This is the code of PilGostergesi 2.5, which was verified on the owner's headset; only the
+// This is the code of BatteryMe 2.5, which was verified on the owner's headset; only the
 // plumbing around it changed.
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class X9Driver : IDriver
     {

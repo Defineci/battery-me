@@ -1,4 +1,4 @@
-// Pil Göstergesi - battery history chart. Green while charging, accent colour while in use, a dashed
+// Battery Me - battery history chart. Green while charging, accent colour while in use, a dashed
 // line where the alert starts; a pause in the readings (app closed, device off) stays a gap.
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class Chart
     {

@@ -1,4 +1,4 @@
-// Pil Göstergesi - logic tests. No framework: build with tests/run-tests.sh (Mono) or run-tests.bat.
+// Battery Me - logic tests. No framework: build with tests/run-tests.sh (Mono) or run-tests.bat.
 // They cover everything that does not need a screen or real hardware: the battery maths, the alert rule,
 // the reading filter, history and settings files, and the byte-level protocol code, which is driven here
 // with fake devices.
@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using PilGostergesi;
+using BatteryMe;
 
 internal static class Tests
 {
@@ -47,6 +47,7 @@ internal static class Tests
             HistoryTests(tmp);
             SettingsTests(tmp);
             UpdaterTests(tmp);
+            OldNameTests(tmp);
             PlayStationTests();
             XInputTests();
             HidppTests();
@@ -632,6 +633,24 @@ internal static class Tests
         foreach (Device d in k2.All) { Eq(61, d.Level, "an unreadable device keeps its last level"); Ok(!d.Present, "and loads as not present"); }
     }
 
+    // ---------------------------------------------------------------- the old name
+    private static void OldNameTests(string tmp)
+    {
+        string was = Path.Combine(tmp, "PilGostergesi"), now = Path.Combine(tmp, "BatteryMe");
+        Directory.CreateDirectory(Path.Combine(was, "gecmis"));
+        File.WriteAllText(Path.Combine(was, "ayar.txt"), "language=tr");
+        OldName.MoveData(now);
+        Ok(File.Exists(Path.Combine(now, "ayar.txt")) && Directory.Exists(Path.Combine(now, "gecmis")) && !Directory.Exists(was), "settings and history move to the new folder");
+
+        string exe = Path.Combine(tmp, "PilGostergesi.exe"), fresh = Path.Combine(tmp, "BatteryMe.exe");
+        File.WriteAllText(exe, "app");
+        Eq(fresh, OldName.RenameExe(exe), "an updated 3.1 takes the new file name");
+        Ok(File.Exists(fresh) && !File.Exists(exe), "the file is renamed, not copied");
+        Ok(OldName.RenameExe(fresh) == null, "the new name is left alone");
+        File.WriteAllText(exe, "old app");
+        Ok(OldName.RenameExe(exe) == null && File.ReadAllText(fresh) == "app", "an existing BatteryMe.exe is not overwritten");
+    }
+
     // ---------------------------------------------------------------- updates
     private static void UpdaterTests(string tmp)
     {
@@ -649,7 +668,7 @@ internal static class Tests
         Ok(!Updater.IsNewer("nightly", "3.1"), "not a version");
 
         string sum = new string('a', 64);
-        Eq(sum, Updater.Sha256In(sum.ToUpperInvariant() + "  PilGostergesi.exe\n"), "checksum read from a sha256sum line");
+        Eq(sum, Updater.Sha256In(sum.ToUpperInvariant() + "  BatteryMe.exe\n"), "checksum read from a sha256sum line");
         Ok(Updater.Sha256In("Not Found") == null, "no checksum in an error page");
 
         string exe = Path.Combine(tmp, "Pil.exe"), fresh = exe + ".new";

@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class XInputProto
     {

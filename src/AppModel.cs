@@ -1,9 +1,9 @@
-// Pil Göstergesi - what the app knows right now, without any UI: the last results of the two scans,
+// Battery Me - what the app knows right now, without any UI: the last results of the two scans,
 // smoothing, history, remembered devices and the low-battery rule.
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class AppModel
     {

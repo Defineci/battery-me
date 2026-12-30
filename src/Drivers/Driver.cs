@@ -1,10 +1,10 @@
-// Pil Göstergesi - driver plumbing. A driver looks at the HID collections (and anything else it
+// Battery Me - driver plumbing. A driver looks at the HID collections (and anything else it
 // needs) and returns the devices it found. A driver never throws: one failing family must not
 // take the others down.
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class DriverContext
     {

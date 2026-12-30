@@ -1,4 +1,4 @@
-// Pil Göstergesi - smooths the readings of one device so a stray value does not reach the display.
+// Battery Me - smooths the readings of one device so a stray value does not reach the display.
 //  - A failed read keeps the last good value for 10 minutes ("last value").
 //  - A reading clearly higher than the last one (more than +1) is held back unless the device is
 //    charging, until it has come out the same three times in a row: a battery does not climb
@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class Track
     {

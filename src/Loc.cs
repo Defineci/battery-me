@@ -1,11 +1,11 @@
-// Pil Göstergesi - localisation. The language follows Windows; any language that has no
+// Battery Me - localisation. The language follows Windows; any language that has no
 // dictionary falls back to English. Add a language by adding a dictionary in LocStrings.cs
 // and its code to Loc.Available.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static partial class Loc
     {

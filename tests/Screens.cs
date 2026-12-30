@@ -1,4 +1,4 @@
-// Pil Göstergesi - draws every window with sample data and saves it as a .png.
+// Battery Me - draws every window with sample data and saves it as a .png.
 // The tests check the logic; this checks that nothing throws while painting and lets a person look at
 // the result. The README pictures are made with it.   screens.bat  ->  build\screens\*.png
 using System;
@@ -9,7 +9,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using PilGostergesi;
+using BatteryMe;
 
 // a stand-in for the running application
 internal class ScreenHost : IAppHost

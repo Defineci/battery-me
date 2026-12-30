@@ -1,10 +1,10 @@
-// Pil Göstergesi - dashboard page for one device: gauge, figures, history chart and its options.
+// Battery Me - dashboard page for one device: gauge, figures, history chart and its options.
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class DevicePage : Page
     {

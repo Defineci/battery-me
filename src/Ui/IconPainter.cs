@@ -1,4 +1,4 @@
-// Pil Göstergesi - the tray icon: either the lowest percentage, or one small bar per device.
+// Battery Me - the tray icon: either the lowest percentage, or one small bar per device.
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -7,7 +7,7 @@ using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal static class IconPainter
     {

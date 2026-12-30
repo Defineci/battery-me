@@ -1,4 +1,4 @@
-// Pil Göstergesi - set-up wizard for a device that is not supported out of the box.
+// Battery Me - set-up wizard for a device that is not supported out of the box.
 // It only LISTENS to the input reports for 30 seconds while the user turns the device off and on,
 // then offers the bytes that look like a battery level. Nothing is written to the device. Keyboard and
 // mouse input collections are never opened.
@@ -9,7 +9,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace PilGostergesi
+namespace BatteryMe
 {
     internal class Wizard : Form
     {
