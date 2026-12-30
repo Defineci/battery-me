@@ -1,0 +1,66 @@
+# Tests and builds every push. A push to main with a new version number in src/App.cs (or a tag such as
+# v3.1.0) publishes a release with the exe and its checksum.
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        shell: cmd
+        run: tests\run-tests.bat
+      # the pictures are a help for looking at the UI; they must never hold back a build or a release
+      - name: Draw every window
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: cmd
+        run: tests\screens.bat
+      - name: Read the version (a tag has to match it)
+        id: version
+        shell: pwsh
+        run: |
+          function Pad($v) { $p = @($v.Split('.')); while ($p.Count -lt 3) { $p += '0' }; $p -join '.' }
+          $code = Pad ([regex]::Match((Get-Content src/App.cs -Raw), 'const string Version = "([0-9.]+)"').Groups[1].Value)
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME.StartsWith('v')) {
+            if ($code -ne (Pad $env:GITHUB_REF_NAME.TrimStart('v'))) { throw "tag $env:GITHUB_REF_NAME does not match the version in App.cs ($code)" }
+          }
+          "version=$code" >> $env:GITHUB_OUTPUT
+      - name: Build
+        shell: cmd
+        run: derle.bat ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: build/screens
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PilGostergesi
+          path: PilGostergesi.exe
+
+  release:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PilGostergesi
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.windows.outputs.version }}
+        run: |
+          # from main, a version that is already published is left as it is
+          if [ "$GITHUB_REF_TYPE" = branch ] && gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG is already published"; exit 0; fi
+          sha256sum PilGostergesi.exe > PilGostergesi.exe.sha256
+          gh release create "$TAG" PilGostergesi.exe PilGostergesi.exe.sha256 --target "$GITHUB_SHA" --title "Pil Göstergesi $TAG" --generate-notes \
+            || gh release upload "$TAG" PilGostergesi.exe PilGostergesi.exe.sha256 --clobber
