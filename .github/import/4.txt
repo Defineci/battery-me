@@ -1,0 +1,51 @@
+=== README.md
+@@ 6 4
+One native executable of plain C# / WinForms: no Electron, no installer, no runtime to add. The only thing
+it fetches from the internet is this page's latest release, to offer updates.
+
+**[Download PilGostergesi.exe](https://github.com/Defineci/battery-me/releases/latest)**
+@@ 22 1
+- Dashboard with a banner for the device to charge next, a card per device, a 24 hour and 7 day history
+  chart, drain rate and time-left estimate. The colour follows the charge: green, amber, red.
+- Checks for a new version once a day and updates itself with one click: nothing to install, and the
+  download is checked against its SHA-256 before it replaces the exe. The check can be switched off.
+@@ 48 1
+1. Download `PilGostergesi.exe` from [Releases](https://github.com/Defineci/battery-me/releases/latest).
+@@ 65 1
+- Once a day it asks github.com which release is the latest, and downloads it only when you press Update.
+  Nothing about you or your devices is sent; "Check for updates" in the settings switches this off.
+@@ 69 1
+`tests\run-tests.bat` on Windows, `tests/run-tests.sh` with Mono. `tests\screens.bat` draws every window
+with sample data into `build\screens`.
+=== README.tr.md
+@@ 6 4
+uygulaması. Düz C# / WinForms ile tek bir exe: Electron yok, kurulum yok, ek bir şey gerekmiyor.
+İnternetten aldığı tek şey, güncelleme önermek için bu sayfadaki son sürüm.
+
+**[PilGostergesi.exe dosyasını indir](https://github.com/Defineci/battery-me/releases/latest)**
+@@ 22 1
+- Sıradaki şarj edilecek cihazı gösteren şerit, her cihaza bir kart, 24 saatlik ve 7 günlük geçmiş
+  grafiği, tüketim hızı ve tahmini kalan süre olan pano. Renk doluluğa göre: yeşil, turuncu, kırmızı.
+- Günde bir kez yeni sürüm olup olmadığına bakar ve tek tıkla kendini günceller: kurulacak bir şey yok,
+  indirilen dosya exe'nin yerine geçmeden önce SHA-256 ile doğrulanır. Denetim kapatılabilir.
+@@ 48 1
+1. [Releases](https://github.com/Defineci/battery-me/releases/latest) sayfasından `PilGostergesi.exe`
+@@ 67 1
+- Günde bir kez github.com'a son sürümün hangisi olduğunu sorar; yalnızca Güncelle'ye basınca indirir.
+  Sana ya da cihazlarına ait hiçbir bilgi gönderilmez; ayarlardaki güncelleme denetimi kapatılabilir.
+@@ 71 1
+Windows'ta `tests\run-tests.bat`, Mono ile `tests/run-tests.sh`. `tests\screens.bat` bütün pencereleri
+örnek veriyle `build\screens` klasörüne çizer.
+=== CHANGELOG.md
+@@ 2 0
+
+## 3.1 (2026-12)
+
+- Fixed "100 %, 10 days left": time the computer was off, and time a battery sat at 100 %, no longer count
+  as use without drain. A full battery now says "Full" instead of a time estimate.
+- Update check once a day (can be switched off) and one-click self-update, verified by SHA-256.
+- Colour follows the charge everywhere: green, amber, red on cards, bars, sparklines and the tray panel.
+- New tray panel layout; redrawn refresh and settings icons.
+- The history chart shows where the low battery alert starts.
+- The project now lives at github.com/Defineci/battery-me.
+=== end
