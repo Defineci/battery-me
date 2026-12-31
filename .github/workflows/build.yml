@@ -1,5 +1,5 @@
 # Tests and builds every push. A push to main with a new version number in src/App.cs (or a tag such as
-# v3.1.0) publishes a release with the exe and its checksum.
+# v3.2.0) publishes a release with the exe and its checksum.
 name: build
 on: [push, pull_request]
 permissions:
@@ -40,8 +40,9 @@ jobs:
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
-          name: PilGostergesi
-          path: PilGostergesi.exe
+          name: BatteryMe
+          path: BatteryMe.exe
+          if-no-files-found: error
 
   release:
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
@@ -52,7 +53,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: PilGostergesi
+          name: BatteryMe
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,6 +62,10 @@ jobs:
         run: |
           # from main, a version that is already published is left as it is
           if [ "$GITHUB_REF_TYPE" = branch ] && gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG is already published"; exit 0; fi
-          sha256sum PilGostergesi.exe > PilGostergesi.exe.sha256
-          gh release create "$TAG" PilGostergesi.exe PilGostergesi.exe.sha256 --target "$GITHUB_SHA" --title "Pil Göstergesi $TAG" --generate-notes \
-            || gh release upload "$TAG" PilGostergesi.exe PilGostergesi.exe.sha256 --clobber
+          # up to 3.1 the app was PilGostergesi.exe and it looks for its update under that name
+          cp BatteryMe.exe PilGostergesi.exe
+          for f in BatteryMe.exe PilGostergesi.exe; do sha256sum "$f" > "$f.sha256"; done
+          files="BatteryMe.exe BatteryMe.exe.sha256 PilGostergesi.exe PilGostergesi.exe.sha256"
+          notes="Download **BatteryMe.exe**. PilGostergesi.exe is the same file under the old name, there only so that version 3.1 can update itself."
+          gh release create "$TAG" $files --target "$GITHUB_SHA" --title "Battery Me $TAG" --notes "$notes" \
+            || gh release upload "$TAG" $files --clobber
