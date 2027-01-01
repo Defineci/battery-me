@@ -61,6 +61,33 @@ Windows 10 veya 11 yeterli (.NET Framework 4 zaten yüklü).
 Kendin derlemek istersen depoyu indirip `derle.bat` dosyasına çift tıkla: Windows'un kendi C#
 derleyicisini kullanır.
 
+## Kullanım
+
+**Tepsi simgesi.** Saatin yanında durur ve en düşük pili gösterir. Görünmüyorsa `^` okunu açıp simgeyi görev
+çubuğuna sürükle.
+
+| İşlem | Sonuç |
+|---|---|
+| Sol tık | Cihazlarının olduğu hızlı panel |
+| Çift tık | Pano |
+| Sağ tık | Menü: **Panoyu aç**, **Şimdi yenile**, tepsi simgesi görünümü (en düşük yüzde ya da cihaz başına çubuk), **Cihazlar**, **Cihaz ekle**, **Windows ile başlat**, **Ayarlar**, **Çıkış** |
+
+**Cihaz sayfası.** Bir cihaza tıklayınca 24 saatlik ya da 7 günlük geçmişi, kalan süreyi, saatlik tüketimi, son
+şarjı ve son okumayı görürsün. Burada adını değiştirebilir, uyarı yüzdesini ayarlayabilir, cihazı gizleyebilir ya
+da unutturabilirsin (geçmişi de silinir).
+
+**Ayarlar.** Windows ile başlatma, düşük pil bildirimi ve varsayılan uyarı yüzdesi, okuma sıklığı, tepsi simgesi
+görünümü, dil, tema, hangi cihaz ailelerinin okunacağı, güncelleme denetimi ve hata bildirimi için okuma kaydı ile
+tanı bilgisini kopyalama.
+
+**Desteklenmeyen bir cihazı ekleme**
+
+1. **Cihaz ekle**'yi seç, cihazı ve türünü işaretle, biliyorsan şu anki pil yüzdesini yaz ve başlat.
+2. Uygulama dinlerken cihazı kapatıp aç.
+3. Gerçek pil seviyesine uyan değeri seçip kaydet.
+
+Hiçbir şey bulunmazsa raporu kopyalayıp bir issue'ya ekle.
+
 ## Neyi kaydeder, neyi gönderir
 
 - `%APPDATA%\BatteryMe\` içinde dosyalar: ayarlar, geçmiş (son 8 gün), tanınan cihazlar, okuma kaydı.
