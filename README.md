@@ -59,6 +59,32 @@ Windows 10 or 11 with .NET Framework 4 (already there).
 To build it yourself instead, download the repository and double-click `derle.bat`: it uses the C#
 compiler that is part of Windows.
 
+## How to use
+
+**Tray icon.** It sits next to the clock and shows the lowest battery. If you cannot see it, open the `^` arrow
+and drag it onto the taskbar.
+
+| Action | Result |
+|---|---|
+| Left click | Quick panel with your devices |
+| Double click | Dashboard |
+| Right click | Menu: **Open dashboard**, **Refresh now**, **Tray icon** (lowest percentage or one bar per device), **Devices**, **Add device**, **Start with Windows**, **Settings**, **Quit** |
+
+**A device page.** Click a device to see its 24 hour or 7 day history, time left, drain per hour, last charge and
+last reading. There you can rename it, set **Alert below (%)**, hide it or forget it (which also deletes its history).
+
+**Settings.** Start with Windows, low battery notifications and the default alert level, how often batteries are
+read, tray icon style, language, theme, which device families are read, update check, and **Copy reading log** /
+**Copy diagnostics** for bug reports.
+
+**Adding an unsupported device**
+
+1. Choose **Add device**, pick the device and its type, type its current battery % if you know it, and press **Start**.
+2. Turn the device off and on while the app listens.
+3. Pick the value that matches the real battery level and press **Save**.
+
+If nothing is found, press **Copy report** and attach it to an issue.
+
 ## What it writes and sends
 
 - Files in `%APPDATA%\BatteryMe\`: settings, history (last 8 days), known devices, a reading log.
